@@ -1,0 +1,14 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+joblib
+matplotlib
+mne
+numpy
+scipy
+scikit-learn
+torch==2.7.1+cpu; sys_platform == "linux"
+torchvision==0.22.1+cpu; sys_platform == "linux"
+torch==2.7.1; sys_platform != "linux"
+torchvision==0.22.1; sys_platform != "linux"
+altair>=5.5,<6
+streamlit==1.45.1
+pillow

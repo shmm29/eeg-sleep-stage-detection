@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "channel": "EEG Fpz-Cz",
+  "sample_rate_hz": 100,
+  "samples_per_window": 3000,
+  "segment_samples": 200,
+  "overlap_samples": 100,
+  "window": "periodic Hann",
+  "detrend": "constant",
+  "power_scaling": "one-sided PSD in V\u00b2/Hz",
+  "log_transform": "10 * log10(max(PSD, 1e-20))",
+  "frequency_hz_inclusive": [
+    0.5,
+    45
+  ],
+  "axis_order": [
+    "ascending frequency",
+    "ascending time"
+  ],
+  "clip_percentiles_training_only": [
+    1,
+    99
+  ],
+  "grayscale_range": [
+    0,
+    1
+  ],
+  "input_size": [
+    224,
+    224
+  ],
+  "resize": "bilinear direct resize with antialiasing, no crop",
+  "channels": "grayscale repeated three times before normalization",
+  "imagenet_mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "imagenet_std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "model": "torchvision.models.vit_b_32",
+  "weights": "ViT_B_32_Weights.IMAGENET1K_V1",
+  "weights_url": "https://download.pytorch.org/models/vit_b_32-d86f8d99.pth",
+  "embedding": "final normalized class token before ImageNet classifier",
+  "selection_sha256": "eee3acc1dce0b4b1596f38fa270857c3b5fc78d0d5239234767a759c7a4aba95",
+  "assignments_sha256": "d9417ec29071201d3d106d4d251b00333ddc78a25619fb53c7135cabe6d36649",
+  "torch_version": "2.7.1",
+  "torchvision_version": "0.22.0",
+  "clip_range_db": [
+    -151.5649270629883,
+    -97.94417419433597
+  ]
+}
