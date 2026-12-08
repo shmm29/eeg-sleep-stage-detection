@@ -17,7 +17,7 @@ import mne
 import numpy as np
 import streamlit as st
 
-from scripts.check_recording import CHANNEL, RAW_DIR, recording_pairs, scored_windows
+from scripts.check_recording import CHANNEL, scored_windows
 from scripts.spectrogram_png import read_spectrogram_png
 from scripts.train_bandpower import ASSIGNMENTS, ROOT, SAMPLE_RATE, STAGES, WINDOW_SAMPLES
 
@@ -34,12 +34,7 @@ STAGE_COLORS = {
     "REM": "#9F305D",
 }
 SETTINGS_PATH = ROOT / "vit_spectrogram" / "preprocessing.json"
-BUNDLED_EDF = ROOT / "data" / "examples" / "SC4001E0-PSG.edf"
-BUNDLED_HYPNOGRAM = BUNDLED_EDF.with_name("SC4001EC-Hypnogram.edf")
-BUNDLED_CLIP = BUNDLED_EDF.with_name("SC4292G0-clip.edf")
-BUNDLED_CLIP_EXPERT = BUNDLED_CLIP.with_name("SC4292G0-clip-expert.json")
-DEMO_CLIP_CATALOG = BUNDLED_EDF.with_name("demo_clips.json")
-DEMO_RECORDINGS = ("SC4001E0-PSG.edf", "SC4081E0-PSG.edf")
+DEMO_CLIP_CATALOG = ROOT / "data" / "examples" / "demo_clips.json"
 PAGES = ("Overview", "Try an example", "Upload your own")
 THEME_CSS = """
 <style>
@@ -212,7 +207,6 @@ def example_files():
         held_out = {
             row["participant_id"] for row in csv.DictReader(source) if row["split"] == "test"
         }
-    raw_dir = configured_path("EEG_RAW_DIR", RAW_DIR)
     path = configured_path("EEG_EXAMPLE_EDF")
     hypnogram = configured_path("EEG_EXAMPLE_HYPNOGRAM")
     if path is not None:
@@ -227,23 +221,17 @@ def example_files():
                 hypnogram = matches[0]
         return {path.name: (path, hypnogram)}
 
-    pairs = {
-        psg: annotations for participant, _, psg, annotations in recording_pairs(raw_dir)
-        if participant in held_out
-    }
-    names = sorted(raw_dir.rglob("*-PSG.edf"), key=lambda file: (file.name not in DEMO_RECORDINGS, file))
-    examples = {
-        psg.relative_to(raw_dir).as_posix(): (psg, hypnogram or pairs.get(psg))
-        for psg in names if psg.name[:5] in held_out
-    }
-    for name, psg, annotations in (
-        (BUNDLED_EDF.name, BUNDLED_EDF, BUNDLED_HYPNOGRAM),
-        ("SC4292G0-PSG.edf", BUNDLED_CLIP, BUNDLED_CLIP_EXPERT),
-    ):
-        if psg.is_file() and annotations.is_file() and name[:5] in held_out:
-            local = examples.get(name)
-            if local is None or local[1] is None or not local[1].is_file():
-                examples[name] = (psg, annotations)
+    # The bundled catalog is the source of truth for the public demos.
+    catalog = json.loads(DEMO_CLIP_CATALOG.read_text(encoding="utf-8"))
+    clips = sorted(catalog["clips"], key=lambda clip: clip["recording_id"] != catalog.get("default_recording_id"))
+    examples = {}
+    for clip in clips:
+        if clip["participant_id"] not in held_out or clip["recording_id"][:5] != clip["participant_id"]:
+            continue
+        psg = DEMO_CLIP_CATALOG.parent / clip["edf"]
+        annotations = DEMO_CLIP_CATALOG.parent / clip["expert"]
+        if psg.is_file() and annotations.is_file():
+            examples[clip["recording_id"] + "-PSG.edf"] = (psg, annotations)
     return examples
 
 
@@ -477,14 +465,14 @@ def example_controls():
         elif configured_path("EEG_EXAMPLE_EDF") is None:
             reminder.info("No saved demo has both an EEG recording and expert labels available.")
             return
-        st.caption("These clips were selected to illustrate a range of model performance. Scores apply to the selected clips.")
+        st.caption("These 10-minute demonstration excerpts were selected for high prediction accuracy and stage diversity. Scores apply only to the selected excerpts, not overall test performance.")
         name = st.selectbox("Example recording", list(examples))
         path, hypnogram = examples[name]
         saved_clip = saved_clips.get(Path(name).name.removesuffix("-PSG.edf"))
         source = ("example", name)
         if st.button("Score example", type="primary", use_container_width=True):
             st.session_state.pop("example_result", None)
-            if hypnogram == BUNDLED_CLIP_EXPERT:
+            if hypnogram is not None and hypnogram.suffix.lower() == ".json":
                 raw, filename, expert, offset = bundled_clip_recording(path, hypnogram, saved_clip)
                 result = run_cnn(raw, filename, source, expert=expert)
                 for row in result["rows"]:
@@ -535,6 +523,8 @@ def edf_card():
             st.error(HYPNOGRAM_MESSAGE)
         if st.button("Score EEG recording", type="primary", disabled=upload is None or hypnogram,
                      use_container_width=True):
+            st.session_state["active_upload_analysis"] = "edf"
+            st.session_state.pop("png_result", None)
             st.session_state.pop("edf_result", None)
             try:
                 with TemporaryDirectory(prefix="eeg-edf-") as directory:
@@ -599,6 +589,8 @@ def png_card():
                 st.error(str(error))
                 gray = None
         if st.button("Score spectrogram", type="primary", disabled=gray is None, use_container_width=True):
+            st.session_state["active_upload_analysis"] = "png"
+            st.session_state.pop("edf_result", None)
             st.session_state.pop("png_result", None)
             try:
                 with TemporaryDirectory(prefix="eeg-png-") as directory:
@@ -827,12 +819,13 @@ def dashboard():
                 recording = edf_card()
             with right:
                 spectrogram = png_card()
-        if recording is not None:
+        active = st.session_state.get("active_upload_analysis")
+        if active == "edf" and recording is not None:
             render_cnn(recording, "edf-result")
-        if spectrogram is not None:
+        elif active == "png" and spectrogram is not None:
             render_png(spectrogram)
-        if recording is None and spectrogram is None:
-            upload_reminder.info("Add an EDF recording or a spectrogram PNG below, then run its model.")
+        else:
+            upload_reminder.info("Add an EDF recording or a spectrogram PNG above, then run its model.")
 
 
 if __name__ == "__main__":

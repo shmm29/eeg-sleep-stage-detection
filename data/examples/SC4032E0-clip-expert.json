@@ -1,0 +1,28 @@
+{
+  "recording_id": "SC4032E0",
+  "recording_start_seconds": 47670.0,
+  "expert_stages": [
+    "N2",
+    "N2",
+    "N1",
+    "N2",
+    "N2",
+    "N2",
+    "N2",
+    "N2",
+    "N2",
+    "N2",
+    "N2",
+    "N2",
+    "N2",
+    "N2",
+    "N2",
+    "N2",
+    "N2",
+    "N2",
+    "N1",
+    "Wake"
+  ],
+  "source_psg": "SC4032E0-PSG.edf",
+  "source_hypnogram": "SC4032EP-Hypnogram.edf"
+}

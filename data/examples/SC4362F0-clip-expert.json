@@ -1,0 +1,28 @@
+{
+  "recording_id": "SC4362F0",
+  "recording_start_seconds": 50520.0,
+  "expert_stages": [
+    "N2",
+    "N2",
+    "N2",
+    "N2",
+    "N2",
+    "N3",
+    "N2",
+    "N2",
+    "N2",
+    "N2",
+    "N2",
+    "N2",
+    "N2",
+    "N2",
+    "N2",
+    "N2",
+    "N2",
+    "Wake",
+    "N1",
+    "N2"
+  ],
+  "source_psg": "SC4362F0-PSG.edf",
+  "source_hypnogram": "SC4362FC-Hypnogram.edf"
+}

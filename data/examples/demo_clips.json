@@ -1,97 +1,77 @@
 {
-  "seed": 42,
   "checkpoint": "cnn_1d_5000_batch_16.pt",
   "checkpoint_sha256": "8c767f5f2d253296d45a5e72b455a668d247627bf55650c9625e8068f200f94c",
-  "availability": {
-    "challenging": {
-      "eligible_clips": 5042,
-      "eligible_recordings": 10,
-      "requested": 2,
-      "selected": 2
-    },
-    "perfect": {
-      "eligible_clips": 16057,
-      "eligible_recordings": 10,
-      "requested": 3,
-      "selected": 3
-    },
-    "middle": {
-      "eligible_clips": 5751,
-      "eligible_recordings": 10,
-      "requested": 5,
-      "selected": 5
-    }
-  },
+  "default_recording_id": "SC4362F0",
   "clips": [
     {
-      "recording_id": "SC4031E0",
-      "start_seconds": 27630.0,
+      "recording_id": "SC4362F0",
+      "participant_id": "SC436",
+      "start_seconds": 50520.0,
       "windows": 20,
-      "correct": 15,
-      "group": "challenging"
+      "correct": 20,
+      "stages": [
+        "Wake",
+        "N1",
+        "N2",
+        "N3"
+      ],
+      "edf": "SC4362F0-clip.edf",
+      "expert": "SC4362F0-clip-expert.json"
     },
     {
       "recording_id": "SC4001E0",
-      "start_seconds": 45780.0,
-      "windows": 20,
-      "correct": 3,
-      "group": "challenging"
-    },
-    {
-      "recording_id": "SC4362F0",
-      "start_seconds": 55350.0,
+      "participant_id": "SC400",
+      "start_seconds": 42330.0,
       "windows": 20,
       "correct": 20,
-      "group": "perfect"
-    },
-    {
-      "recording_id": "SC4071E0",
-      "start_seconds": 63840.0,
-      "windows": 20,
-      "correct": 20,
-      "group": "perfect"
-    },
-    {
-      "recording_id": "SC4072E0",
-      "start_seconds": 11370.0,
-      "windows": 20,
-      "correct": 20,
-      "group": "perfect"
+      "stages": [
+        "N1",
+        "N2",
+        "N3"
+      ],
+      "edf": "SC4001E0-clip.edf",
+      "expert": "SC4001E0-clip-expert.json"
     },
     {
       "recording_id": "SC4032E0",
-      "start_seconds": 50910.0,
+      "participant_id": "SC403",
+      "start_seconds": 47670.0,
       "windows": 20,
-      "correct": 17,
-      "group": "middle"
+      "correct": 20,
+      "stages": [
+        "Wake",
+        "N1",
+        "N2"
+      ],
+      "edf": "SC4032E0-clip.edf",
+      "expert": "SC4032E0-clip-expert.json"
     },
     {
-      "recording_id": "SC4081E0",
-      "start_seconds": 17610.0,
+      "recording_id": "SC4072E0",
+      "participant_id": "SC407",
+      "start_seconds": 52800.0,
       "windows": 20,
-      "correct": 17,
-      "group": "middle"
-    },
-    {
-      "recording_id": "SC4002E0",
-      "start_seconds": 44220.0,
-      "windows": 20,
-      "correct": 17,
-      "group": "middle"
-    },
-    {
-      "recording_id": "SC4082E0",
-      "start_seconds": 23550.0,
-      "windows": 20,
-      "correct": 18,
-      "group": "middle"
+      "correct": 20,
+      "stages": [
+        "Wake",
+        "N1",
+        "N2"
+      ],
+      "edf": "SC4072E0-clip.edf",
+      "expert": "SC4072E0-clip-expert.json"
     },
     {
       "recording_id": "SC4292G0",
+      "participant_id": "SC429",
       "start_seconds": 57900.0,
       "windows": 20,
       "correct": 19,
-      "group": "middle"
+      "stages": [
+        "Wake",
+        "N2"
+      ],
+      "edf": "SC4292G0-clip.edf",
+      "expert": "SC4292G0-clip-expert.json"
     }
   ]
 }
