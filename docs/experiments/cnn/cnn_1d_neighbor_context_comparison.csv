@@ -1,0 +1,3 @@
+model,training_targets,validation_targets,best_epoch,macro_f1,overall_accuracy,precision_Wake,precision_N1,precision_N2,precision_N3,precision_REM,recall_Wake,recall_N1,recall_N2,recall_N3,recall_REM,n1_to_rem,wake_to_n1,validation_loss,checkpoint
+single_window,900,500,38,0.7521355429720359,0.764,0.93,0.6296296296296297,0.8478260869565217,0.8648648648648649,0.5664335664335665,0.93,0.34,0.78,0.96,0.81,47,2,0.6151401433944702,/Users/shmilyyy/Desktop/final project_eeg_sleep/cnn_1d_matched_single_window.pt
+neighbor_context,900,500,42,0.7158619838484215,0.728,0.8857142857142857,0.5,0.7755102040816326,0.8545454545454545,0.5609756097560976,0.93,0.32,0.76,0.94,0.69,43,6,0.6053209037780761,/Users/shmilyyy/Desktop/final project_eeg_sleep/cnn_1d_matched_neighbor_context.pt

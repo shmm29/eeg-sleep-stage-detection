@@ -1,0 +1,11 @@
+split,expert_stage,Wake,N1,N2,N3,REM
+validation,Wake,88,3,1,0,2
+validation,N1,0,7,0,1,2
+validation,N2,0,1,23,2,0
+validation,N3,0,0,0,10,0
+validation,REM,0,1,0,0,9
+test,Wake,96,4,0,0,0
+test,N1,0,6,0,0,4
+test,N2,0,3,15,1,1
+test,N3,0,0,1,9,0
+test,REM,1,2,0,0,7

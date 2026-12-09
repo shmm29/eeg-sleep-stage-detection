@@ -1,0 +1,9 @@
+# Experiment archive
+
+The archived CSVs and figures are the original saved outputs. Checkpoint columns in some CSVs record paths from the original runs. The deployed checkpoints now live in `models/`, and intermediate checkpoints and embedding caches are kept locally in `models/intermediate/`.
+
+- **Final CNN.** [Evaluation metrics](cnn/cnn_1d_5000_batch_16_evaluation_metrics.csv), [per-stage metrics](cnn/cnn_1d_5000_batch_16_per_stage_metrics.csv), [confusion matrices](cnn/cnn_1d_5000_batch_16_confusion_matrix.csv), and [training curves](cnn/cnn_1d_5000_batch_16_training_curves.png).
+- **Earlier CNN and bandpower experiments.** The [CNN directory](cnn/) has optimizer and learning-rate sweeps, training-set size and batch-size comparisons, class weighting, extra N1 windows, neighbor context, and the bandpower baseline.
+- **CNN sampling and artifact review.** [Review notes](cnn_sampling/artifact_review.md), [sampling comparison](cnn_sampling/validation_comparison.csv), [artifact counts](cnn_sampling/artifact_counts.csv), [flat-signal examples](cnn_sampling/artifact_flat_examples.png), and [spike examples](cnn_sampling/artifact_spike_examples.png). The corresponding [window selections](../../data/cnn_sampling/) are in `data/`.
+- **Final ViT.** [Original learning-rate comparison](vit_spectrogram/learning_rate_validation_comparison.csv), [held-out test metrics](vit_spectrogram/final_test_metrics.csv), [per-stage metrics](vit_spectrogram/final_test_per_stage_metrics.csv), and [test confusion matrix](vit_spectrogram/final_test_confusion_matrix.png).
+- **Earlier ViT experiments.** The [ViT directory](vit_spectrogram/) has training-set size and N1 weighting comparisons, plus the [last-block fine-tuning results](vit_spectrogram/last_block_finetuned_validation.csv) and [epoch log](vit_spectrogram/last_block_finetuned_epochs.csv).

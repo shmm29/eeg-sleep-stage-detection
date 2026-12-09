@@ -1,0 +1,3 @@
+model,split,macro_f1,balanced_accuracy,cohen_kappa
+Majority baseline,validation,0.025000,0.200000,0.000000
+Logistic regression,validation,0.459959,0.561997,0.410742

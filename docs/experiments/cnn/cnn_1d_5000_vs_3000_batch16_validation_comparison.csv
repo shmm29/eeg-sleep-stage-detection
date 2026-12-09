@@ -1,0 +1,3 @@
+training_windows,validation_set,validation_windows,restored_epoch,macro_f1,overall_accuracy,n1_precision,n1_recall,n1_correct,n1_predicted,n1_expert,rem_precision,rem_recall,rem_correct,rem_predicted,rem_expert,checkpoint,updates_per_epoch,updates_through_restored_checkpoint
+3000,original_150,150,47,0.8218163128661041,0.9133333333333333,0.5,0.6,6,12,10,0.6923076923076923,0.9,9,13,10,/Users/shmilyyy/Desktop/final project_eeg_sleep/cnn_1d_3000_batch_16.pt,188,8836
+5000,original_150,150,25,0.8351141032880163,0.9133333333333333,0.5833333333333334,0.7,7,12,10,0.6923076923076923,0.9,9,13,10,/Users/shmilyyy/Desktop/final project_eeg_sleep/cnn_1d_5000_batch_16.pt,313,7825

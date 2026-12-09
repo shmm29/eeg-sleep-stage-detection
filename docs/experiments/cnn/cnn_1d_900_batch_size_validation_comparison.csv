@@ -1,0 +1,3 @@
+batch_size,training_windows,validation_windows,updates_per_epoch,restored_epoch,updates_through_restored_epoch,epochs_run,macro_f1,overall_accuracy,n1_precision,n1_recall,rem_recall,n1_to_rem,validation_loss,checkpoint
+16,900,500,57,43,2451,50,0.778640635305394,0.79,0.7272727272727273,0.4,0.87,40,0.5775089273452759,/Users/shmilyyy/Desktop/final project_eeg_sleep/cnn_1d_900_batch_16.pt
+32,900,500,29,38,1102,46,0.7521355429720359,0.764,0.6296296296296297,0.34,0.81,47,0.6151401433944702,/Users/shmilyyy/Desktop/final project_eeg_sleep/cnn_1d_900_batch_32.pt

@@ -34,15 +34,19 @@ The requirements file includes Streamlit, Altair, Matplotlib, MNE, NumPy, SciPy,
 python -m streamlit run app.py
 ```
 
-Open `http://localhost:8501`. Choose **Try an example**, then **Score example** to compare the CNN predictions with expert labels. To try the ViT, choose **Upload your own** and upload `spectrogram_examples/N2_01.png` in the spectrogram section. The saved manifest records an expected prediction of **N2** for this input.
+Open `http://localhost:8501`. Choose **Try an example**, then **Score example** to compare the CNN predictions with expert labels. To try the ViT, choose **Upload your own** and upload `data/spectrogram_examples/N2_01.png` in the spectrogram section. The saved manifest records an expected prediction of **N2** for this input.
 
 ## Models and bundled data
 
-- The repository includes the checkpoint for my custom-trained 1D CNN (`cnn_1d_5000_batch_16.pt`), which contains the trained model weights and waveform normalization statistics. It also includes the custom-trained ViT classification head `vit_spectrogram/linear_head.pt` and its matching preprocessing JSON and learning-rate comparison CSV. Keep these files in their repository locations.
-- The first spectrogram prediction loads Torchvision’s ImageNet-pretrained ViT-B/32 weights. If the weights are missing from the Torch cache, Torchvision downloads the approximately 337 MB file over HTTPS. Later runs can reuse the cached file. If the machine cannot reach the download host, obtain the official file elsewhere and set `EEG_VIT_WEIGHTS` to its absolute path before starting Streamlit. [Official backbone weights](https://download.pytorch.org/models/vit_b_32-d86f8d99.pth) · [Deployment notes and checksum](DEPLOYMENT.md#official-vit-weights-on-first-use)
+- The repository includes the checkpoint for my custom-trained 1D CNN (`models/cnn_1d_5000_batch_16.pt`), which contains the trained model weights and waveform normalization statistics. It also includes the custom-trained ViT classification head `models/vit_spectrogram/linear_head.pt`, its settings in `models/vit_spectrogram/preprocessing.json`, and its provenance table in `docs/experiments/vit_spectrogram/learning_rate_validation_comparison.csv`. Keep these files in their repository locations.
+- The first spectrogram prediction loads Torchvision’s ImageNet-pretrained ViT-B/32 weights. If the weights are missing from the Torch cache, Torchvision downloads the approximately 337 MB file over HTTPS. Later runs can reuse the cached file. If the machine cannot reach the download host, obtain the official file elsewhere and set `EEG_VIT_WEIGHTS` to its absolute path before starting Streamlit. [Official backbone weights](https://download.pytorch.org/models/vit_b_32-d86f8d99.pth) · [Deployment notes and checksum](docs/DEPLOYMENT.md#official-vit-weights-on-first-use)
 - `data/examples/` contains the five built-in 10-minute Sleep-EDF excerpts and their corresponding expert-label JSON files for the **Try an example** page. The app uses `demo_clips.json` as its example catalog.
-- `spectrogram_examples/` contains sample spectrogram PNGs and their manifest. Users can manually upload these PNGs through the **Upload your own** page to test the ViT model.
+- `data/spectrogram_examples/` contains sample spectrogram PNGs and their manifest. Users can manually upload these PNGs through the **Upload your own** page to test the ViT model.
 - `data/raw/` contains the original Sleep-EDF data used during project development. It is not included in the GitHub repository and is not required to run the application locally or use the deployed website. Users only need to obtain the original dataset separately if they wish to reproduce the relevant data preparation and model training experiments. Neither inference workflow requires retraining; the ViT requires the pretrained backbone described above.
+
+## Research scripts
+
+Run research modules from the repository root with `python -m`, for example `python -m src.train_bandpower --help`. Data preparation modules are under `data/` and use the metadata in that directory. Experiment scripts require the original Sleep-EDF recordings and may also need prior checkpoints or caches in `models/intermediate/`. See the [experiment archive](docs/experiments/EXPERIMENT_ARCHIVE.md) for saved results.
 
 ## Troubleshooting
 

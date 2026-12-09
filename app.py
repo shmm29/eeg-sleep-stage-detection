@@ -17,9 +17,10 @@ import mne
 import numpy as np
 import streamlit as st
 
-from scripts.check_recording import CHANNEL, scored_windows
-from scripts.spectrogram_png import read_spectrogram_png
-from scripts.train_bandpower import ASSIGNMENTS, ROOT, SAMPLE_RATE, STAGES, WINDOW_SAMPLES
+from data.check_recording import CHANNEL, scored_windows
+from src.paths import DATA_DIR, ROOT, VIT_MODELS
+from src.spectrogram_png import read_spectrogram_png
+from src.train_bandpower import ASSIGNMENTS, SAMPLE_RATE, STAGES, WINDOW_SAMPLES
 
 CNN_LABEL = "1D CNN · 5,000 training windows · batch-16 SGD · REM weight 1.25 · epoch 25"
 CNN_VALIDATION = "CNN validation (150 windows) · 91.3% accuracy · 0.8351 macro F1"
@@ -33,8 +34,8 @@ STAGE_COLORS = {
     "N3": "#216858",
     "REM": "#9F305D",
 }
-SETTINGS_PATH = ROOT / "vit_spectrogram" / "preprocessing.json"
-DEMO_CLIP_CATALOG = ROOT / "data" / "examples" / "demo_clips.json"
+SETTINGS_PATH = VIT_MODELS / "preprocessing.json"
+DEMO_CLIP_CATALOG = DATA_DIR / "examples" / "demo_clips.json"
 PAGES = ("Overview", "Try an example", "Upload your own")
 THEME_CSS = """
 <style>
@@ -133,7 +134,7 @@ class CpuModel:
         self.lock = Lock()
         self.process = subprocess.Popen(
             [
-                sys.executable, "-m", "scripts.vit_app_worker", kind,
+                sys.executable, "-m", "models.vit_app_worker", kind,
                 *(str(path.resolve()) if path else "" for path in paths),
             ],
             cwd=ROOT, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True,

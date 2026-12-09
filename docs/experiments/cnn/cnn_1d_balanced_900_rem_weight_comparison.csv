@@ -1,0 +1,3 @@
+model,best_epoch,rem_recall_percent,rem_precision,macro_f1,balanced_accuracy,overall_accuracy,unweighted_validation_loss,checkpoint
+Unweighted,16,30.0,0.6,0.7058019554676376,0.7500818330605564,0.8466666666666667,0.4517605133851369,/Users/shmilyyy/Desktop/final project_eeg_sleep/cnn_1d_balanced_900_sgd.pt
+REM weighted (1.5),16,100.0,0.35714285714285715,0.7174184737205331,0.798494271685761,0.8266666666666667,0.48753968338171644,/Users/shmilyyy/Desktop/final project_eeg_sleep/cnn_1d_balanced_900_rem_weighted_sgd.pt

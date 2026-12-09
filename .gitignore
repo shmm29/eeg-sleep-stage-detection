@@ -1,3 +1,27 @@
 
 .venv/
 data/raw/
+
+# Local environments and caches
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.cache/
+.DS_Store
+
+# Local experiment files and backups
+/models/intermediate/
+vit_b_32-d86f8d99.pth
+/src/_local/
+
+# Videos are shared as links
+*.[mM][pP]4
+*.[mM][oO][vV]
+*.[mM][kK][vV]
+*.[wW][eE][bB][mM]
+*.[aA][vV][iI]
+*.[mM]4[vV]

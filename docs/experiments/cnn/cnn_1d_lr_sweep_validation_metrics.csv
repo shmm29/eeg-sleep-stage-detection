@@ -1,0 +1,4 @@
+model,optimizer,split,device,best_epoch,epochs_run,macro_f1,balanced_accuracy,cohen_kappa,starting_learning_rate,checkpoint
+1D CNN (SGD),SGD,validation,cpu,46,50,0.5724933970442952,0.666088379705401,0.5781893004115226,0.003,/Users/shmilyyy/Desktop/final project_eeg_sleep/cnn_1d_sgd_lr_0.003.pt
+1D CNN (SGD),SGD,validation,cpu,26,34,0.6463063851195368,0.7009819967266775,0.6466304968589378,0.01,/Users/shmilyyy/Desktop/final project_eeg_sleep/cnn_1d_sgd_lr_0.01.pt
+1D CNN (SGD),SGD,validation,cpu,19,27,0.6021640404607776,0.6427495908346972,0.6468510888758092,0.03,/Users/shmilyyy/Desktop/final project_eeg_sleep/cnn_1d_sgd_lr_0.03.pt

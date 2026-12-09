@@ -1,0 +1,2 @@
+split,test_participants,test_windows,model,weights,head_epoch,head_starting_learning_rate,accuracy,macro_f1,balanced_accuracy,cohen_kappa
+final_test,6,150,torchvision.models.vit_b_32,ViT_B_32_Weights.IMAGENET1K_V1,45,0.001,0.88,0.7199219875601786,0.726,0.7731092436974789

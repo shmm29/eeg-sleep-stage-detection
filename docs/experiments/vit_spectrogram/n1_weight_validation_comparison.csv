@@ -1,0 +1,4 @@
+n1_weight,best_epoch,macro_f1,overall_accuracy,n1_precision,n1_recall,n1_correct_out_of_10,checkpoint
+1.0,45,0.7738306282062064,0.8933333333333333,0.6,0.6,6/10,/Users/shmilyyy/Desktop/final project_eeg_sleep/vit_spectrogram/linear_head.pt
+1.1,45,0.7738306282062064,0.8933333333333333,0.6,0.6,6/10,/Users/shmilyyy/Desktop/final project_eeg_sleep/vit_spectrogram/linear_head_n1_1p1.pt
+1.25,45,0.7562586349820392,0.8866666666666667,0.5454545454545454,0.6,6/10,/Users/shmilyyy/Desktop/final project_eeg_sleep/vit_spectrogram/linear_head_n1_1p25.pt

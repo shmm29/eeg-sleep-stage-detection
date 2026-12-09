@@ -1,0 +1,11 @@
+split,stage,requested,eligible,excluded
+train,Wake,180,180,0
+train,N1,180,180,0
+train,N2,180,180,0
+train,N3,180,180,0
+train,REM,180,180,0
+validation,Wake,100,100,0
+validation,N1,100,100,0
+validation,N2,100,100,0
+validation,N3,100,100,0
+validation,REM,100,100,0

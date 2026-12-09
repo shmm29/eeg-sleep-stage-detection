@@ -1,0 +1,7 @@
+training_windows,validation_set,validation_windows,restored_epoch,macro_f1,overall_accuracy,n1_precision,n1_recall,n1_correct,n1_predicted,n1_expert,rem_precision,rem_recall,rem_correct,rem_predicted,rem_expert,checkpoint,updates_per_epoch,updates_through_restored_checkpoint
+900,original_150,150,43,0.7513481084133258,0.8533333333333334,0.45454545454545453,0.5,5,11,10,0.4090909090909091,0.9,9,22,10,/Users/shmilyyy/Desktop/final project_eeg_sleep/cnn_1d_900_batch_16.pt,57,2451
+900,balanced_500,500,43,0.778640635305394,0.79,0.7272727272727273,0.4,40,55,100,0.6258992805755396,0.87,87,139,100,/Users/shmilyyy/Desktop/final project_eeg_sleep/cnn_1d_900_batch_16.pt,57,2451
+1500,original_150,150,35,0.7788010126519443,0.8666666666666667,0.375,0.6,6,16,10,0.5625,0.9,9,16,10,/Users/shmilyyy/Desktop/final project_eeg_sleep/cnn_1d_1500_batch_16.pt,94,3290
+1500,balanced_500,500,35,0.8082021582742163,0.812,0.6746987951807228,0.56,56,83,100,0.7207207207207207,0.8,80,111,100,/Users/shmilyyy/Desktop/final project_eeg_sleep/cnn_1d_1500_batch_16.pt,94,3290
+3000,original_150,150,47,0.8218163128661041,0.9133333333333333,0.5,0.6,6,12,10,0.6923076923076923,0.9,9,13,10,/Users/shmilyyy/Desktop/final project_eeg_sleep/cnn_1d_3000_batch_16.pt,188,8836
+3000,balanced_500,500,47,0.8136692620975886,0.818,0.6829268292682927,0.56,56,82,100,0.7142857142857143,0.8,80,112,100,/Users/shmilyyy/Desktop/final project_eeg_sleep/cnn_1d_3000_batch_16.pt,188,8836

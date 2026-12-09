@@ -1,0 +1,3 @@
+condition,validation_windows,best_epoch,macro_f1,balanced_accuracy,cohen_kappa,recall_Wake,recall_N1,recall_N2,recall_N3,recall_REM,REM_correct_out_of_10,checkpoint
+proportional,150,16,0.4468234981392877,0.44153846153846155,0.5730811604847595,1.0,0.0,0.8076923076923077,0.1,0.3,3/10,/Users/shmilyyy/Desktop/final project_eeg_sleep/cnn_sampling_experiment/proportional.pt
+balanced,150,26,0.6463063851195368,0.7009819967266775,0.6466304968589378,0.851063829787234,0.6,0.6538461538461539,1.0,0.4,4/10,/Users/shmilyyy/Desktop/final project_eeg_sleep/cnn_1d_sgd.pt

@@ -8,7 +8,7 @@ This project classifies 30-second EEG windows into five sleep stages (Wake, N1, 
 
 ## Quick Start
 
-**Online:** Access the [deployed Streamlit application](https://eeg-sleep-stage-detection.streamlit.app/) directly in your browser. No installation is required. Select **Try an example** to explore the built-in EEG recordings or **Upload your own** to classify an EEG recording or spectrogram image. Sample spectrogram PNGs for uploading are available in `spectrogram_examples/`.
+**Online:** Access the [deployed Streamlit application](https://eeg-sleep-stage-detection.streamlit.app/) directly in your browser. No installation is required. Select **Try an example** to explore the built-in EEG recordings or **Upload your own** to classify an EEG recording or spectrogram image. Sample spectrogram PNGs for uploading are available in `data/spectrogram_examples/`.
 
 **Locally:** Clone the repository, create and activate a Python 3.13 virtual environment, install the dependencies using `python -m pip install -r requirements.txt`, and launch the application with `python -m streamlit run app.py`.
 
@@ -16,8 +16,10 @@ See [SETUP.md](SETUP.md) for detailed installation instructions, model downloads
 
 ## Video Links
 
-- **Demo video** — https://youtu.be/kTr21jnulIk
-- **Technical walkthrough video** — https://youtu.be/PCK0PR7UAUQ
+- Project demo: https://youtu.be/kTr21jnulIk
+- Technical walkthrough: https://youtu.be/PCK0PR7UAUQ
+
+Note: The repository was reorganized after the technical walkthrough video was recorded. Data preparation scripts are now located in `data/`, training and evaluation scripts in `src/`, trained models and model-loading utilities in `models/`, and experimental results in `docs/experiments/`.
 
 ## Evaluation
 
@@ -30,7 +32,7 @@ Sleep-EDF participants were assigned to disjoint training, validation, and test 
 | Frozen ViT-B/32 + linear head (epoch 45) | Validation | 89.33% | 0.7738 | 0.8120 |
 | Frozen ViT-B/32 + linear head (epoch 45) | Held-out test | 88.00% | 0.7199 | 0.7731 |
 
-[CNN metrics](cnn_1d_5000_batch_16_evaluation_metrics.csv) · [CNN per-stage results](cnn_1d_5000_batch_16_per_stage_metrics.csv) · [CNN confusion matrices](cnn_1d_5000_batch_16_confusion_matrix.csv) · [ViT validation comparison](vit_spectrogram/learning_rate_validation_comparison.csv)
+[CNN metrics](docs/experiments/cnn/cnn_1d_5000_batch_16_evaluation_metrics.csv) · [CNN per-stage results](docs/experiments/cnn/cnn_1d_5000_batch_16_per_stage_metrics.csv) · [CNN confusion matrices](docs/experiments/cnn/cnn_1d_5000_batch_16_confusion_matrix.csv) · [ViT validation comparison](docs/experiments/vit_spectrogram/learning_rate_validation_comparison.csv) · [ViT held-out test metrics](docs/experiments/vit_spectrogram/final_test_metrics.csv) · [Experiment archive](docs/experiments/EXPERIMENT_ARCHIVE.md)
 
 On the held-out test, the CNN classified 133 of 150 windows correctly and the ViT classified 132. The CNN had higher macro F1 (0.7649 vs. 0.7199), with higher recall for N3 (90% vs. 80%) and REM (70% vs. 50%). Both models reached 60% recall on N1, and the CNN predicted REM for four of the ten expert-labeled N1 windows. Wake accounted for 100 of 150 windows, so overall accuracy gives more weight to Wake performance. With six test participants, few examples of some stages, and independent predictions from a single EEG channel, these results give a limited view of performance on difficult stages and transitions.
 

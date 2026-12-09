@@ -1,0 +1,5 @@
+rem_weight,model,best_epoch,rem_recall_percent,rem_precision,macro_f1,balanced_accuracy,overall_accuracy,unweighted_validation_loss,checkpoint,non_rem_predicted_rem
+1.0,REM weight 1,16,30.0,0.6,0.7058019554676376,0.7500818330605564,0.8466666666666667,0.4517605133851369,/Users/shmilyyy/Desktop/final project_eeg_sleep/cnn_1d_balanced_900_sgd.pt,2
+1.1,REM weight 1.1,20,70.0,0.4117647058823529,0.715537846251783,0.7679541734860884,0.8466666666666667,0.47251076479752857,/Users/shmilyyy/Desktop/final project_eeg_sleep/cnn_1d_balanced_900_rem_weight_1p1_sgd.pt,10
+1.25,REM weight 1.25,43,70.0,0.4375,0.7380978437226051,0.7900818330605566,0.86,0.43870649437109627,/Users/shmilyyy/Desktop/final project_eeg_sleep/cnn_1d_balanced_900_rem_weight_1p25_sgd.pt,9
+1.5,REM weight 1.5,16,100.0,0.35714285714285715,0.7174184737205331,0.798494271685761,0.8266666666666667,0.48753968338171644,/Users/shmilyyy/Desktop/final project_eeg_sleep/cnn_1d_balanced_900_rem_weighted_sgd.pt,18

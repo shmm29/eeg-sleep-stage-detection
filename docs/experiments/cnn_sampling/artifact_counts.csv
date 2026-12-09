@@ -1,0 +1,11 @@
+population,stage,windows,flat,spike,both,either
+training_pool,Wake,41033,0,337,0,337
+training_pool,N1,1897,0,1,0,1
+training_pool,N2,9965,0,1,0,1
+training_pool,N3,2722,0,0,0,0
+training_pool,REM,3785,0,0,0,0
+balanced_selection,Wake,90,0,2,0,2
+balanced_selection,N1,90,0,0,0,0
+balanced_selection,N2,90,0,0,0,0
+balanced_selection,N3,90,0,0,0,0
+balanced_selection,REM,90,0,0,0,0
