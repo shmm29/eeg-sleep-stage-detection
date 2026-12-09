@@ -16,16 +16,15 @@ if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src import train_cnn_1d as cnn
-from src.paths import CNN_INTERMEDIATE, MODELS_DIR
+from src.paths import CNN_INTERMEDIATE, VIT_HEAD, VIT_PREPROCESSING, WEBSITE_CNN_CHECKPOINT
 from src.spectrogram_png import read_spectrogram_png
-from models.vit_loader import HEAD, load_inference_model
-from src.train_vit_spectrogram import SETTINGS_PATH, grayscale_images
+from models.vit_loader import load_inference_model
+from src.train_vit_spectrogram import grayscale_images
 
 CNN_CHECKPOINT = CNN_INTERMEDIATE / "cnn_1d_balanced_900_rem_weight_1p25_sgd.pt"
-WEBSITE_CNN_CHECKPOINT = MODELS_DIR / "cnn_1d_5000_batch_16.pt"
 
 
-def load_cnn(path=CNN_CHECKPOINT):
+def load_cnn(path=WEBSITE_CNN_CHECKPOINT):
     torch.set_num_threads(2)
     saved = torch.load(path, map_location="cpu", weights_only=True)
     if (
@@ -80,10 +79,10 @@ def main():
                 print(f"Loaded CNN checkpoint: {checkpoint.resolve()}")
             elif kind == "vit":
                 head, settings, weights = paths
-                checkpoint = Path(head) if head else HEAD
+                checkpoint = Path(head) if head else VIT_HEAD
                 model = load_inference_model(
                     checkpoint,
-                    Path(settings) if settings else SETTINGS_PATH,
+                    Path(settings) if settings else VIT_PREPROCESSING,
                     Path(weights) if weights else None,
                 )
                 print(f"Loaded ViT head checkpoint: {checkpoint.resolve()}")

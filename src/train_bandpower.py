@@ -10,10 +10,10 @@ import sys
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from src.paths import CNN_INTERMEDIATE, CNN_RESULTS, DATA_DIR
+from src.paths import CNN_INTERMEDIATE, CNN_RESULTS, DATA_DIR, PARTICIPANT_SPLITS
 
 SELECTED_WINDOWS = DATA_DIR / "selected_windows.csv"
-ASSIGNMENTS = DATA_DIR / "participant_splits.csv"
+ASSIGNMENTS = PARTICIPANT_SPLITS
 STAGES = ("Wake", "N1", "N2", "N3", "REM")
 SAMPLE_RATE = 100
 WINDOW_SAMPLES = 3000

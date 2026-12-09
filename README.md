@@ -1,6 +1,6 @@
 # EEG Sleep Stage Detection
 
-Inspect sleep stages in raw EEG recordings or classify a single spectrogram.
+Automate sleep-stage classification from EEG waveforms and spectrograms to reduce manual annotation efforts and facilitate neuroscience and sleep research.
 
 ## What it Does
 

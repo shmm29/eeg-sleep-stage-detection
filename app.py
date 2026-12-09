@@ -18,9 +18,9 @@ import numpy as np
 import streamlit as st
 
 from data.check_recording import CHANNEL, scored_windows
-from src.paths import DATA_DIR, ROOT, VIT_MODELS
+from src.paths import DEMO_CLIP_CATALOG, PARTICIPANT_SPLITS, ROOT, VIT_PREPROCESSING
 from src.spectrogram_png import read_spectrogram_png
-from src.train_bandpower import ASSIGNMENTS, SAMPLE_RATE, STAGES, WINDOW_SAMPLES
+from src.train_bandpower import SAMPLE_RATE, STAGES, WINDOW_SAMPLES
 
 CNN_LABEL = "1D CNN · 5,000 training windows · batch-16 SGD · REM weight 1.25 · epoch 25"
 CNN_VALIDATION = "CNN validation (150 windows) · 91.3% accuracy · 0.8351 macro F1"
@@ -34,8 +34,6 @@ STAGE_COLORS = {
     "N3": "#216858",
     "REM": "#9F305D",
 }
-SETTINGS_PATH = VIT_MODELS / "preprocessing.json"
-DEMO_CLIP_CATALOG = DATA_DIR / "examples" / "demo_clips.json"
 PAGES = ("Overview", "Try an example", "Upload your own")
 THEME_CSS = """
 <style>
@@ -204,7 +202,7 @@ def open_edf(path):
 
 
 def example_files():
-    with ASSIGNMENTS.open(newline="", encoding="utf-8") as source:
+    with PARTICIPANT_SPLITS.open(newline="", encoding="utf-8") as source:
         held_out = {
             row["participant_id"] for row in csv.DictReader(source) if row["split"] == "test"
         }
@@ -584,7 +582,7 @@ def png_card():
         if upload is not None:
             try:
                 gray = read_spectrogram_png(BytesIO(upload.getvalue()))
-                settings_path = configured_path("EEG_VIT_PREPROCESSING", SETTINGS_PATH)
+                settings_path = configured_path("EEG_VIT_PREPROCESSING", VIT_PREPROCESSING)
                 settings = json.loads(settings_path.read_text(encoding="utf-8"))
             except (OSError, ValueError, KeyError, TypeError) as error:
                 st.error(str(error))

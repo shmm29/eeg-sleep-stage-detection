@@ -9,9 +9,9 @@ from torch import nn
 
 from src import train_cnn_1d as cnn
 from src import train_vit_spectrogram as vit
-from src.paths import VIT_MODELS, VIT_RESULTS
+from src.paths import VIT_HEAD, VIT_HEAD_PROVENANCE, VIT_PREPROCESSING
 
-HEAD = VIT_MODELS / "linear_head.pt"
+HEAD = VIT_HEAD
 
 
 def read_rows(path):
@@ -19,12 +19,12 @@ def read_rows(path):
         return list(csv.DictReader(source))
 
 
-def load_inference_model(head_path=HEAD, settings_path=vit.SETTINGS_PATH, weights_path=None):
+def load_inference_model(head_path=HEAD, settings_path=VIT_PREPROCESSING, weights_path=None):
     torch.set_num_threads(2)
     saved = torch.load(head_path, map_location="cpu", weights_only=True)
     settings = json.loads(settings_path.read_text(encoding="utf-8"))
     original = next(
-        row for row in read_rows(VIT_RESULTS / "learning_rate_validation_comparison.csv")
+        row for row in read_rows(VIT_HEAD_PROVENANCE)
         if float(row["rate_multiplier"]) == 1.0
     )
     if (

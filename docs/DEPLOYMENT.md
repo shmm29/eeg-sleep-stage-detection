@@ -38,4 +38,8 @@ The app lists the five 10-minute Fpz-Cz excerpts with matching expert-label JSON
 
 [Bundled example catalog](../data/examples/demo_clips.json)
 
+## Troubleshoot a missing participant split file
+
+If **Try an example** reports a missing `participant_splits.csv` at the checkout root, the running code is using the path from before the reorganization. Check that the deployment targets the branch containing the reorganized project and uses `app.py` as its entry point. Confirm that the deployed revision includes `data/participant_splits.csv`. Reboot the app after confirming the branch and revision, then open **Try an example** and score the default recording.
+
 The example data come from Kemp et al., Sleep-EDF Database Expanded, version 1.0.0, PhysioNet. [Dataset and attribution](https://physionet.org/content/sleep-edfx/1.0.0/) · [ODC Attribution License 1.0](https://physionet.org/content/sleep-edfx/view-license/1.0.0/).

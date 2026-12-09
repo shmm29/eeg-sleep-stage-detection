@@ -14,13 +14,12 @@ import numpy as np
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from src.paths import DATA_DIR
+from src.paths import DEMO_CLIP_CATALOG, WEBSITE_CNN_CHECKPOINT
 from data.check_recording import CHANNEL, RAW_DIR, load_dataset, recording_pairs
 from src.train_bandpower import ASSIGNMENTS, SAMPLE_RATE, STAGES, WINDOW_SAMPLES
-from models.vit_app_worker import WEBSITE_CNN_CHECKPOINT, load_cnn, predict_cnn
+from models.vit_app_worker import load_cnn, predict_cnn
 
-FOLDER = DATA_DIR / "examples"
-CATALOG = FOLDER / "demo_clips.json"
+FOLDER = DEMO_CLIP_CATALOG.parent
 CLIP_WINDOWS = 20
 PRESERVED_RECORDING = "SC4292G0"
 
@@ -60,7 +59,7 @@ def crop_edf(psg, raw, start_seconds):
 
 
 def choose_clips():
-    current = json.loads(CATALOG.read_text(encoding="utf-8"))
+    current = json.loads(DEMO_CLIP_CATALOG.read_text(encoding="utf-8"))
     preserved = next(clip for clip in current["clips"] if clip["recording_id"] == PRESERVED_RECORDING)
     with ASSIGNMENTS.open(newline="", encoding="utf-8") as source:
         held_out = {row["participant_id"] for row in csv.DictReader(source) if row["split"] == "test"}
@@ -146,7 +145,7 @@ def package():
             print(recording, info["participant_id"], info["start_seconds"], info["stages"],
                   f"{info['correct']}/20", bundled.info["meas_date"].isoformat(), flush=True)
 
-    CATALOG.write_text(json.dumps({
+    DEMO_CLIP_CATALOG.write_text(json.dumps({
         "checkpoint": WEBSITE_CNN_CHECKPOINT.name,
         "checkpoint_sha256": hashlib.sha256(WEBSITE_CNN_CHECKPOINT.read_bytes()).hexdigest(),
         "default_recording_id": clips[0]["recording_id"],

@@ -21,12 +21,12 @@ if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src import train_cnn_1d as cnn
-from src.paths import CNN_RESULTS, VIT_INTERMEDIATE, VIT_MODELS, VIT_RESULTS
+from src.paths import CNN_RESULTS, VIT_HEAD, VIT_HEAD_PROVENANCE, VIT_INTERMEDIATE, VIT_PREPROCESSING, VIT_RESULTS
 from src.train_bandpower import ASSIGNMENTS, selected_features
 from src.train_cnn_expanded import SELECTION
 
 CACHE = VIT_INTERMEDIATE / "embeddings.pt"
-SETTINGS_PATH = VIT_MODELS / "preprocessing.json"
+SETTINGS_PATH = VIT_PREPROCESSING
 SAMPLE_PATH = VIT_RESULTS / "sample_spectrogram.png"
 SPLITS = ("train", "validation")
 HEAD_LR = 0.001
@@ -205,7 +205,7 @@ def fit_head(cache, *, checkpoint=None, n1_weight=1.0, learning_rate=HEAD_LR):
     validation = DataLoader(data["validation"], batch_size=32, shuffle=False)
     device = torch.device("cpu")
     original_run = checkpoint is None
-    checkpoint = VIT_MODELS / "linear_head.pt" if original_run else checkpoint
+    checkpoint = VIT_HEAD if original_run else checkpoint
     best = float("inf")
     for epoch in range(1, 51):
         cnn.pass_batches(head, train, training_loss, device, optimizer)
@@ -247,7 +247,7 @@ def checked_validation_loader(cache):
 
 def sweep_n1(cache):
     loader = checked_validation_loader(cache)
-    original = VIT_MODELS / "linear_head.pt"
+    original = VIT_HEAD
     actual, predicted, epoch = evaluate_head(original, loader, loader.dataset.tensors[0].shape[1], cache)
     runs = [(1.0, original, actual, predicted, epoch)]
     for weight in (1.1, 1.25):
@@ -280,7 +280,7 @@ def sweep_learning_rate(cache):
         f"{factor:g}x = {rate:g}" for factor, rate in rates.items()
     ), flush=True)
 
-    original = VIT_MODELS / "linear_head.pt"
+    original = VIT_HEAD
     width = loader.dataset.tensors[0].shape[1]
     baseline = evaluate_head(original, loader, width, cache)
     saved = torch.load(original, map_location="cpu", weights_only=True)
@@ -317,7 +317,7 @@ def sweep_learning_rate(cache):
             "checkpoint": str(checkpoint),
         })
     winner = max(rows, key=lambda row: (row["macro_f1"], row["rate_multiplier"] == 1.0))
-    path = VIT_RESULTS / "learning_rate_validation_comparison.csv"
+    path = VIT_HEAD_PROVENANCE
     cnn.write_csv(path, tuple(rows[0]), rows)
     print(path.read_text(), end="")
     print(f"Selected rate {winner['starting_learning_rate']:g}: {winner['checkpoint']}")

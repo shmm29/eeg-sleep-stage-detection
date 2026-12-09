@@ -9,10 +9,9 @@ import sys
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from src.paths import DATA_DIR
+from src.paths import DATA_DIR, PARTICIPANT_SPLITS
 
 METADATA_PATH = DATA_DIR / "window_metadata.csv"
-ASSIGNMENTS_PATH = DATA_DIR / "participant_splits.csv"
 WINDOW_SPLITS_PATH = DATA_DIR / "window_metadata_with_splits.csv"
 SEED = 42
 SPLIT_SIZES = {"train": 18, "validation": 6, "test": 6}
@@ -66,7 +65,7 @@ def main():
     if participant_counts != SPLIT_SIZES:
         raise ValueError("Participant counts do not match the requested split sizes.")
 
-    with ASSIGNMENTS_PATH.open("w", newline="", encoding="utf-8") as output:
+    with PARTICIPANT_SPLITS.open("w", newline="", encoding="utf-8") as output:
         writer = csv.writer(output)
         writer.writerow(["participant_id", "split"])
         writer.writerows(sorted(assignments.items()))
